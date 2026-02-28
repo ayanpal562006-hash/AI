@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Chatbot</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #4e73df, #1cc88a);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+           /* background-image: url(my_photo.jpg.jpeg);
+            background-size: cover;*/
+        }
+
+        .chat-container {
+            width: 350px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            background: #4e73df;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .chat-box {
+            height: 420px;
+
+            padding: 10px;
+            overflow-y: auto;
+            font-size: 14px;
+            /*background-image: url(my_photo.jpg.jpeg);
+            background-size: cover;*/
+        }
+
+        .user, .bot {
+            margin: 8px 0;
+            padding: 8px;
+            border-radius: 10px;
+            max-width: 80%;
+        }
+
+        .user {
+            background: #d1ecf1;
+            align-self: flex-end;
+            text-align: right;
+        }
+
+        .bot {
+            background: #f8d7da;
+            align-self: flex-start;
+        }
+
+        .input-area {
+            display: flex;
+            padding: 10px;
+        }
+
+        input {
+            flex: 1;
+            padding: 8px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 8px 12px;
+            margin-left: 5px;
+            border: none;
+            border-radius: 8px;
+            background: #4e73df;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2e59d9;
+        }
+    </style>
+</head>
+<body>
+
+<div class="chat-container">
+    <div class="chat-header">🤖 AI Chatbot</div>
+    <div class="chat-box" id="chatBox"></div>
+
+    <div class="input-area">
+        <input type="text" id="userInput" placeholder="Type a message...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script>
+function sendMessage() {
+    let input = document.getElementById("userInput").value;
+    if (input === "") return;
+
+    let chatBox = document.getElementById("chatBox");
+
+    // Show user message
+    chatBox.innerHTML += "<div class='user'>" + input + "</div>";
+
+    let response = getBotResponse(input.toLowerCase());
+
+    // Show bot reply
+    setTimeout(() => {
+        chatBox.innerHTML += "<div class='bot'>" + response + "</div>";
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }, 500);
+
+    document.getElementById("userInput").value = "";
+}
+
+function getBotResponse(input) {
+    if (input.includes("hello") || input.includes("hi")) {
+        return "Hello 👋 How can I help you?";
+    }
+    else if (input.includes("your name")) {
+        return "I am a simple AI Chatbot.";
+    }
+    else if (input.includes("how are you")) {
+        return "I am fine 😊 What about you?";
+    }
+    else if (input.includes("bye")) {
+        return "Goodbye! Have a nice day 👋";
+    }
+    else if (input.includes("help")) {
+        return "Sure! You can ask me about my name, how I am, or just say hi!";
+    }
+    else if (input.includes("what is ai")) {
+        return "AI stands for Artificial Intelligence, which is the simulation of human intelligence in machines.";
+    }
+    else if (input.includes("who created you")) {
+        return " I was created by a developer using JavaScript.";
+    }
+    else if (input.includes("thank you")) {
+        return "You're welcome! 😊";
+    }
+    else if (input.includes("my photo")) {
+        return "<img src='my_photo.jpg.jpeg' alt='My Photo' style='width:100px; height:auto;'>";
+    }
+    else if (input.includes("geography & world largest ocean ?")) {
+        return "The largest ocean in the world is the Pacific Ocean.";
+    }
+    else if (input.includes("geography & world largest continent ?")) {
+        return "The largest continent in the world is Asia.";
+    }
+    else if (input.includes("geography & world largest country ?")) {
+        return "The largest country in the world by land area is Russia.";
+    }
+    else if (input.includes("smallest country in the world ?")) {
+        return "The smallest country in the world is Vatican City.";
+    }
+    else if (input.includes("longest river in the world ?")) {
+        return "The longest river in the world is the Nile River.";
+    }
+    else if (input.includes("highest mountain in the world ?")) {
+        return "Mount Everest is the highest mountain in the world, standing at 8,848 meters (29,029 feet) above sea level.";
+    }
+    else if (input.includes("red planet ?")) {
+        return "The red planet is Mars.";
+    }
+    else if (input.includes("capital of france ?")) {
+        return "The capital of France is Paris.";
+    }
+    else if (input.includes("capital of india ?")) {
+        return "The capital of India is New Delhi.";
+    }
+    else if (input.includes("capital of australia ?")) {
+        return "The capital of Australia is Canberra.";
+    }
+    else if (input.includes("capital of japan ?")) {
+        return "The capital of Japan is Tokyo.";
+    }
+    else if (input.includes("country with most islands ?")) {
+        return "Sweden has the most islands of any country in the world, with over 267,570 islands.";
+    }
+    else if (input.includes("highest mountain ?")) {
+        return "Mount Everest";
+    }
+    else if (input.includes("largest desert ?")) {
+        return "The largest desert in the world is the Sahara Desert.";
+    }
+    else if (input.includes("largest lake ?")) {
+        return "The largest lake in the world by surface area is the Caspian Sea.";
+    }
+    else if (input.includes("coldest place on earth ?")) {
+        return "The coldest place on Earth is Antarctica.";
+    }
+    else if (input.includes("currency of japan ?")) {
+        return "The currency of Japan is the Japanese Yen (JPY).";
+    }
+    else if (input.includes("what is the largest island in the world ?")) {
+        return "The largest island in the world is Greenland.";
+    }
+    else if (input.includes("what is the smallest island in the world ?")) {
+        return "The smallest island in the world is Bishop Rock, located in the Atlantic Ocean, off the coast of England.";
+    }
+    else if (input.includes("country known as the land of the rising sun ?")) {
+        return "Japan is known as the land of the rising sun.";
+    }
+    else if (input.includes("capital of canada ?")) {
+        return "The capital of Canada is Ottawa.";
+    }
+    else if (input.includes("capital of brazil ?")) {
+        return "The capital of Brazil is Brasilia.";
+    }
+    else if (input.includes("which contient has the most countries ?")) {
+        return "Africa has the most countries of any continent, with a total of 54 recognized sovereign states.";
+    }
+    else if (input.includes("what is the solid from of water ?")) {
+        return "The solid form of water is ice.";
+    }
+    else if (input.includes("what is the largest organ in the human body ?")) {
+        return "The largest organ in the human body is the 'Liver'.";
+    }
+    else if (input.includes("what is the smallest organ in the human body ?")) {
+        return "The smallest organ in the human body is the 'Pineal gland'.";
+    }
+    else if (input.includes("what is the largest bone in the human body ?")) {
+        return "The largest bone in the human body is the 'Femur' or thigh bone.";
+    }
+    else if (input.includes("how many hearts does an octopus have ?")) {
+        return "An octopus has three hearts.";
+    }
+    else if (input.includes("what do bees collect to make honey ?")) {
+        return "Bees collect nectar from flowers to make honey.";
+    }
+    else if (input.includes("which planet has rings around it ?")) {
+        return "Saturn is the planet known for its prominent ring system.";
+    }
+    else if (input.includes("who is known as the 'father of the nation in india' ?")) {
+        return "Mahatma Gandhi is known as the 'Father of the Nation in India'.";
+    }
+    else if (input.includes("who gave the slogan 'give me blood, i will give you freedom' ?")) {
+        return "Subhas Chandra Bose gave the slogan 'Give mo blood, I will give you freedom'.";
+    }
+    else if (input.includes("who is the first prime minister of india ?")) {
+        return "Jawaharlal Nehru was the first Prime Minister of India.";
+    }
+    else if (input.includes("who is the first president of india ?")) {
+        return "Dr. Rajendra Prasad was the first President of India.";
+    }
+    else if (input.includes("Where is the sanchi stupa located ?")) {
+        return "The Sanchi Stupa is located in the state of Madhya Pradesh, India.";
+    }
+    else {
+        return "Sorry, I don't understand that.";
+    }
+}
+</script>
+
+</body>
+</html>
